@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuantDesk · 量化研究工作台</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="src/desk.css" />
+    <link rel="stylesheet" href="src/training.css" />
+    <link rel="stylesheet" href="src/valuation.css" />
+    <link rel="stylesheet" href="src/technical.css" />
+    <script defer src="src/lightweight-charts.js"></script>
+    <script defer src="src/scenario.js"></script>
+    <script defer src="src/training.js"></script>
+    <script defer src="src/pricing.js"></script>
+    <script defer src="src/valuation.js"></script>
+    <script defer src="src/technical.js"></script>
+    <script defer src="src/desk.js"></script>
+  </head>
+  <body>
+    <header>
+      <button id="home" aria-label="返回行情">
+        <svg viewBox="0 0 34 34" width="32" fill="none">
+          <path
+            fill="#43dbc0"
+            d="M3 20 3 28 15 16 21 22 31 12 31 4 21 14 15 8Z"
+          />
+          <path fill="#a4f6dd" d="m12 27 6-6 4 4 9-9v7l-9 9-4-4-3 3Z" /></svg
+        >QuantDesk
+      </button>
+      <nav id="nav"></nav>
+      <div class="fill"></div>
+      <button id="refresh" class="soft" title="刷新自选和宏观数据"></button>
+      <button
+        id="assistantToggle"
+        class="soft"
+        title="显示或隐藏 GPT 助手"
+      ></button>
+      <button id="settings" title="工作台设置与数据"></button>
+    </header>
+    <div class="shell">
+      <aside id="watch">
+        <section class="watch-head">
+          <strong>自选行情</strong><span id="nWatch"></span>
+          <div class="fill"></div>
+          <button id="add" title="添加自选">＋</button>
+        </section>
+        <div class="watch-label">
+          <span>标的</span><span>最新价</span><span>涨跌幅</span>
+        </div>
+        <div id="quotes"></div>
+        <section class="watch-head macro-head">
+          <strong>宏观观察</strong>
+          <div class="fill"></div>
+          <button id="allMacro" title="展开宏观数据"></button>
+        </section>
+        <div id="macro"></div>
+      </aside>
+      <main id="main"></main>
+      <aside id="gpt">
+        <section class="chat-head">
+          <i data-icon="spark"></i><strong>GPT 研究助手</strong>
+          <div class="fill"></div>
+          <button id="archive" title="历史会话"></button
+          ><button id="newChat" title="新建会话"></button>
+        </section>
+        <div id="messages" aria-live="polite"></div>
+        <form id="composer">
+          <div id="context"></div>
+          <textarea
+            id="ask"
+            rows="3"
+            maxlength="3000"
+            required
+            placeholder="询问行情、研究因子或描述策略…"
+          ></textarea>
+          <div class="row">
+            <select id="model" aria-label="选择模型"></select>
+            <div class="fill"></div>
+            <button
+              type="submit"
+              id="send"
+              class="primary"
+              title="发送给模型"
+            ></button>
+          </div>
+        </form>
+        <div class="chat-foot">Enter 发送　 Shift + Enter 换行</div>
+      </aside>
+    </div>
+    <footer>
+      <span class="lamp"></span><span id="status">连接本机服务</span>
+      <div class="fill"></div>
+      <span id="source"></span><span class="divider"></span>模拟研究
+    </footer>
+    <dialog id="modal"></dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>经济问题研究台 · US Risk Board</title><link rel="stylesheet" href="src/research.css"></head>
+<body>
+<header class="masthead"><a class="brand" href="desk.html"><span class="brand-symbol">Q</span><span>QuantDesk<small>经济问题研究台</small></span></a><nav><a href="desk.html">返回量化工作台 ↗</a><span class="connection" id="connection">正在连接研究服务</span></nav></header>
+<main class="workspace">
+<section class="intro"><div><p class="eyebrow">ECONOMIC RESEARCH / 可追溯的量化解读</p><h1>从一个问题，到一组证据。</h1><p>定义判断标准，核对指标，再用历史样本检验风险。Agent 在同一份证据上进行解释。</p></div><span class="edition">RESEARCH<br>WORKSPACE <b>01</b></span></section>
+<div class="notice" id="serviceNotice" hidden role="status"></div>
+<form id="researchForm" class="panel question-panel">
+<div class="section-heading"><span class="step">01</span><h2>提出问题与设定分析边界</h2><span class="hint">所有分析由你手动触发</span></div>
+<label class="sr-only" for="question">经济学问题</label><textarea id="question" rows="2" required>当前美国远期通胀预期失控吗？</textarea>
+<div class="settings-grid"><label>历史起点<input type="date" id="startDate" value="2003-01-01" required></label><label>观察截止日期<input type="date" id="asOf" required></label><label>目标指标<select id="targetId" required></select></label><label>条件指标<select id="conditionId" required></select></label><label>目标事件阈值<input type="number" step="any" id="eventThreshold" value="3" required><small>目标指标单位；大于或等于此值</small></label><label>条件阈值<input type="number" step="any" id="conditionThreshold" value="80" required><small>条件指标单位；大于或等于此值</small></label><label>前瞻窗口<input type="number" min="1" max="252" step="1" id="horizon" value="20" required><small>目标指标的观测期数</small></label><label>情景条件值<input type="number" step="any" id="scenario" value="70" required><small>用于情景估计的条件指标值</small></label></div>
+<details class="indicator-picker" open><summary>分析指标 <span id="selectedCount"></span></summary><div id="seriesChoices" class="series-choices"><p class="muted">连接服务后加载指标目录。</p></div></details>
+<div class="definition-note"><strong>判断口径</strong><span>阈值是本次研究的工作定义，并非官方的预期脱锚界线。观察截止日期限定数据的观测时间；历史修订数据不等于当时可获得的数据。</span></div>
+<div class="action-row"><label class="checkbox-label"><input type="checkbox" id="refresh">重新从来源获取数据</label><span id="analysisStatus" role="status" aria-live="polite"></span><button class="primary" id="analyzeButton" type="submit" disabled>构建研究证据 <span>↗</span></button></div>
+</form>
+<section id="emptyState" class="empty-state"><span class="empty-icon">∿</span><h2>研究结果将在这里展开</h2><p>历史分位、概率与情景估计均由数据计算。连接服务并构建证据后，查看数据覆盖与分析结论。</p><div><span>01 指标与来源</span><span>02 历史概率</span><span>03 情景检验</span><span>04 Agent 解读</span></div></section>
+<div id="results" hidden>
+<section class="result-heading"><div><p class="eyebrow">EVIDENCE NOTEBOOK</p><h2 id="resultQuestion"></h2><p id="resultMeta" class="muted"></p></div><div class="export-actions"><button id="exportJson" type="button">证据 JSON ↓</button><button id="exportMarkdown" type="button">研究报告 ↓</button><button id="exportPrompt" type="button">Codex 对话材料 ↓</button></div></section>
+<section class="quality-banner" id="qualityBanner"><div><span class="eyebrow">DATA QUALITY</span><h3 id="qualityTitle"></h3></div><ul id="qualityWarnings"></ul></section>
+<section class="panel findings-panel"><div class="section-heading"><span class="step">02</span><h2>证据摘要</h2><span class="hint">确定性计算结果</span></div><ul id="findings"></ul></section>
+<section class="indicators-section"><div class="section-heading"><h2>逐项理解指标</h2><span class="hint">历史范围使用上方选择的起止日期</span></div><div id="indicatorCards" class="indicator-cards"></div></section>
+<div class="analysis-grid"><section class="panel probability-panel"><div class="section-heading"><span class="step">03</span><h2>历史中的事件概率</h2></div><p id="eventDefinition"></p><p id="conditionDefinition" class="muted"></p><div id="probabilityCards" class="probability-cards"></div><ul id="probabilityLimitations" class="method-notes"></ul></section><section class="panel scenario-panel"><div class="section-heading"><span class="step">04</span><h2>情景与反事实分析</h2></div><p id="scenarioMethod" class="muted"></p><div id="scenarioValues" class="scenario-values"></div><ul id="scenarioAssumptions" class="method-notes"></ul></section></div>
+<section class="panel limits-panel"><h3>解释边界与未覆盖信息</h3><ul id="limitations" class="method-notes"></ul></section>
+</div>
+<section class="panel agent-panel">
+<div class="section-heading"><span class="step">05</span><h2>在证据上接入 Agent</h2><span class="hint">模型解释与统计证据分别保留</span></div>
+<p class="muted">支持本机 Codex CLI 与兼容 OpenAI 的接口。解读使用当前已生成的证据；修改问题或参数后，先重新构建研究证据。也可导出“Codex 对话材料”，将材料交给当前 Codex 对话继续研究。</p>
+<div class="agent-controls"><label>单个 Agent 解读<select id="agentId"><option value="">正在加载</option></select></label><p id="agentDetail" class="muted"></p><button type="button" id="runAgent" class="primary" disabled>请求解读 ↗</button></div>
+<p id="agentStatus" role="status" aria-live="polite"></p><pre id="agentOutput" class="agent-output" hidden></pre>
+<div class="council-workspace">
+<div class="section-heading"><h2>多模型交叉讨论</h2><span class="hint">独立分析 → 交叉审阅 → 主持综合</span></div>
+<p class="muted">选择 2–4 个已保存的 Agent，明确各自角色，围绕同一份证据展开分析。各阶段保留原文、分歧与失败记录。历史风险概率始终取自上方统计证据，成员共识不构成统计概率，也不增加样本量。</p>
+<div class="council-members" id="councilMembers"></div>
+<div class="council-controls"><button type="button" id="addCouncilMember">增加讨论成员 ＋</button><label>主持 Agent<select id="chairAgentId"></select></label><button type="button" id="runCouncil" class="primary" disabled>开始多模型讨论 ↗</button></div>
+<p class="muted council-cost-note">仅点击开始后调用模型。每位成员分别进行独立分析与交叉审阅，再由主持生成综合报告；按所选服务的计费或订阅规则消耗额度。</p>
+<p id="councilStatus" role="status" aria-live="polite"></p>
+<div id="councilResults" hidden><div class="council-result-heading"><p id="councilMeta" class="muted"></p><button type="button" id="exportCouncilJson">保存讨论 JSON ↓</button></div><ol id="councilProgress" class="council-progress"></ol><div id="councilMessages" class="council-messages"></div><section id="councilSynthesis" class="council-synthesis" hidden><h3>主持综合</h3><pre id="councilFinalText" class="agent-output"></pre></section></div>
+</div>
+<details class="agent-config"><summary>接入自定义 Agent / Codex 模型</summary>
+<form id="agentForm"><div class="settings-grid">
+<label>配置 ID<input id="newAgentId" required pattern="[A-Za-z0-9_-]+" placeholder="my-research-agent"></label>
+<label>显示名称<input id="newAgentName" required placeholder="宏观研究助手"></label>
+<label>接入类型<select id="newAgentType"><option value="codex">Codex CLI · 指定模型</option><option value="openai-compatible">兼容 OpenAI 的 API</option></select></label>
+<label>模型名称<input id="newAgentModel" required list="codexModelCandidates" placeholder="填写模型标识"><datalist id="codexModelCandidates"></datalist></label>
+<label class="wide" id="baseUrlField" hidden>API Base URL<input id="newAgentUrl" type="url" placeholder="https://api.example.com/v1"></label>
+<label class="wide" id="apiKeyField" hidden>API Key 环境变量名<input id="newAgentEnv" pattern="[A-Za-z_][A-Za-z0-9_]*" placeholder="RESEARCH_API_KEY（无需密钥可留空）"></label>
+</div><p id="modelConfigHint" class="muted">Codex 候选模型来自本机缓存，可自行填写；候选列表中的名称尚未验证当前账户可用性。</p>
+<div class="action-row"><span class="muted" id="agentConfigNote">使用本机 Codex 登录；保存配置不会发起模型调用。</span><button type="submit" id="saveAgent">保存 Agent 配置</button></div><p id="configStatus" role="status"></p></form>
+</details></section>
+<footer><span>US RISK BOARD · ECONOMIC RESEARCH</span><span>可核对的数据 · 可复现的计算 · 有边界的解释</span></footer>
+</main><script src="src/research.js" defer></script>
+</body></html>

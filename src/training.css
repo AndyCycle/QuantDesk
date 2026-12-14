@@ -1,0 +1,245 @@
+.trShifts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(106px, 1fr));
+  gap: 6px;
+  margin-top: 9px;
+}
+.trShifts span {
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+.trShifts b {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+#curveLegend{padding:8px 2px;color:#c7d2e0}
+#trViews{gap:6px}
+#training {
+  max-width: 1160px;
+  margin: auto;
+  padding-bottom: 0;
+}
+#training .row h3 {
+  margin: 0;
+}
+#training .lead {
+  margin-bottom: 14px;
+}
+#training input,
+#training select {
+  padding: 7px 8px;
+}
+#training .table-scroll {
+  max-height: 480px;
+}
+#training table td,
+#training table th {
+  padding: 7px 4px;
+}
+#training table input {
+  min-width: 59px;
+  max-width: 95px;
+  text-align: right;
+  font-size: 13px;
+  appearance: textfield;
+}
+#training table input[type="text"] {
+  min-width: 96px;
+  max-width: 142px;
+  text-align: left;
+}
+#training table select {
+  min-width: 98px;
+  font-size: 12px;
+}
+#training table input::-webkit-inner-spin-button {
+  appearance: none;
+}
+#training .panel {
+  margin-bottom: 14px;
+}
+#training details summary {
+  font-size: 13px;
+  color: #a6c4db;
+  cursor: pointer;
+}
+#training details[open] summary {
+  color: var(--teal);
+}
+#training .projection {
+  margin: 12px 0 6px;
+  padding: 8px 13px;
+  background: var(--side);
+  border-radius: 8px;
+}
+.projection > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(92px, 1fr) 52px 2fr 76px;
+  gap: 8px;
+  font-size: 13px;
+  padding: 5px 0;
+}
+.projection > div strong {
+  text-align: right;
+}
+.meter {
+  border-radius: 5px;
+  background: #273545;
+  height: 6px;
+  overflow: hidden;
+}
+.meter > div {
+  height: 100%;
+  background: var(--teal);
+  border-radius: 5px;
+}
+.projection > div:nth-child(3n + 2) .meter > div {
+  background: var(--gold);
+}
+.projection > div:nth-child(3n + 3) .meter > div {
+  background: var(--blue);
+}
+.lesson,
+.alert,
+.record {
+  padding: 14px 16px;
+  background: #121f25;
+  border-radius: 8px;
+  border: 1px solid #243c42;
+  line-height: 1.7;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.lesson b,
+.lesson strong {
+  color: #8fe5d5;
+}
+.lesson input {
+  margin-top: 6px;
+}
+.record {
+  background: var(--side);
+  border-color: var(--line);
+}
+.record p,
+.lesson p,
+.alert p,
+#training .panel p {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.alert {
+  background: #30241f;
+  border-color: #634334;
+  color: var(--gold);
+}
+#trainingPlot {
+  height: 185px;
+  margin: 9px 0 13px;
+}
+#trBar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: var(--bg);
+  padding: 11px 0 13px;
+  border-top: 1px solid var(--line);
+}
+#trBar .primary {
+  padding: 9px 16px;
+}
+#trBar .warn {
+  font-size: 12px;
+}
+#training .answer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: #d7dfeb;
+  border-radius: 5px;
+  background: #1b2632;
+  margin-top: 6px;
+}
+#training .answer:has(input:checked) {
+  background: var(--deep);
+  color: var(--teal);
+}
+#training .answer input {
+  width: auto;
+  accent-color: var(--teal);
+  margin: 0;
+}
+#training .trWeight:disabled {
+  opacity: 0.55;
+}
+#training .metrics b {
+  font-size: clamp(14px, 1.3vw, 23px);
+}
+#training .metrics {
+  grid-template-columns: 1.35fr 1fr 1fr 1fr;
+}
+#training summary {
+  cursor: pointer;
+}
+#training .lesson .sep {
+  border-color: #2b4145;
+}
+#training .gap {
+  margin-top: 19px;
+}
+@media (max-width: 1350px) {
+  header nav button {
+    padding: 0 8px;
+  }
+  #home {
+    margin-right: 4px;
+  }
+}
+@media (max-width: 1180px) {
+  header nav button i {
+    display: none;
+  }
+  header nav button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 825px) {
+  #training .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #training .metrics b {
+    font-size: 17px;
+  }
+}
+@media (max-width: 600px) {
+  body header nav button {
+    font-size: 11px;
+  }
+  #training .lesson {
+    padding: 10px;
+  }
+  #trBar .primary {
+    font-size: 13px;
+    padding: 7px;
+  }
+  #training .projection {
+    padding: 8px;
+  }
+  .projection > div {
+    grid-template-columns: 88px 46px 1fr 72px;
+    gap: 6px;
+  }
+  #training .panel .grid {
+    gap: 9px;
+  }
+  #training .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
